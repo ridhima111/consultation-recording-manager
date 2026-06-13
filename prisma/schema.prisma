@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Recording {
+  id             String   @id @default(cuid())
+  title          String
+  consultantName String
+  clientName     String
+  date           DateTime
+  duration       Int
+  notes          String
+
+  audioUrl       String?
+
+  aiSummary      String?
+  actionItems    String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([title])
+  @@index([consultantName])
+  @@index([clientName])
+}
